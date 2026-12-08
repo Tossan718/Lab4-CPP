@@ -1,0 +1,53 @@
+# ===== Visual Studio =====
+.vs/
+*.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.opendb
+.vscode/
+
+# ===== Build output =====
+out/
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.obj
+*.o
+*.exe
+*.pdb
+*.ilk
+*.idb
+*.exp
+*.lib
+*.dll
+*.so
+*.dylib
+*.a
+
+# ===== CMake generated =====
+CMakeUserPresets.json
+
+# ===== IDE / editor =====
+.idea/
+*.swp
+*.swo
+*~
+
+# ===== OS junk =====
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ===== Misc =====
+*.log
+*.tmp
+
+# Local GUI state and its session lock
+/data/gui-state.json
+/data/gui-state.lock
