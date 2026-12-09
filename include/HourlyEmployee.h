@@ -10,7 +10,7 @@ private:
   double hourlyRate;
 
 public:
-  HourlyEmployee(const string &name, double pay, double hoursWorked,
+  HourlyEmployee(const string &name, double hoursWorked,
                  double hourlyRate);
 
   double calculatePay() const override;

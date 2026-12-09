@@ -77,9 +77,6 @@ int main() {
         // cin.ignore(IGNORED_CHARS, '\n'); // Clear the input buffer
         name = InputChecker::validString();
 
-        cout << "Enter base salary: ";
-        salary = InputChecker::positiveDouble();
-
         cout << "Enter hourly rate: ";
         hourlyRate = InputChecker::positiveDouble();
 
@@ -87,7 +84,7 @@ int main() {
         hoursWorked = InputChecker::positiveDouble();
 
         payrollManager.addEmployee(
-            make_shared<HourlyEmployee>(name, salary, hourlyRate, hoursWorked));
+            make_shared<HourlyEmployee>(name, hourlyRate, hoursWorked));
         cout << "Hourly employee " << name << " added successfully.\n";
         break;
 

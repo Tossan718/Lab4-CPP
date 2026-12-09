@@ -21,7 +21,7 @@ public:
 	double getBaseSalary() const;
 	// Pure virtual function to calculate pay
 	virtual double calculatePay() const = 0;
-	// initialize virtual function to display employee information
+	// initialize virtual function to force derived classes to implement their own displayInfo method
 	virtual void displayInfo() const = 0;
 	virtual ~Employee() = default;
 };

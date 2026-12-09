@@ -47,6 +47,7 @@ public:
     if (employees.empty()) {
       return nullptr;
     }
+    // Use max_element to find the employee with the highest pay
     auto highestPaid =
         max_element(employees.begin(), employees.end(),
                     [](const shared_ptr<T> &a, const shared_ptr<T> &b) {
