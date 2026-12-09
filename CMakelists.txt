@@ -12,6 +12,7 @@ add_executable(PayrollManagementSystem
     src/SalariedEmployee.cpp
     src/HourlyEmployee.cpp
     src/CommissionEmployee.cpp
+    src/InputChecker.cpp
 )
 
 target_include_directories(PayrollManagementSystem PRIVATE

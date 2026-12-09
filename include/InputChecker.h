@@ -2,19 +2,18 @@
 #define INPUTCHECKER_H
 
 #include <string>
-#include <iostream>
 
-#define IGNORED_CHARS 1000
 
 using namespace std;
 
+// InputChecker class for validating user input
 class InputChecker {
 public:
   static int validInt();
   static double validDouble();
   static double positiveDouble();
-  static int getChoice(int min, int max);
-  static string getName();
+  static int validChoice(int min, int max);
+  static string validString();
 };
 
 #endif // INPUTCHECKER_H

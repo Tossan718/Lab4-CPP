@@ -8,7 +8,6 @@
 #include <stdexcept>
 #include <vector>
 
-
 using namespace std;
 
 template <typename T> class PayrollManager {
@@ -25,7 +24,7 @@ public:
   // Function to calculate the total payroll of all employees
   double calculateTotalPayroll() const {
     if (employees.empty()) {
-      throw runtime_error("No employees to calculate payroll.");
+      throw runtime_error("\nNo employees to calculate payroll.");
     }
 
     return accumulate(employees.begin(), employees.end(), 0.0,
@@ -36,10 +35,12 @@ public:
   // Function to calculate the average pay of all employees
   double calculateAveragePay() const {
     if (employees.empty()) {
-      throw runtime_error("No employees to calculate average pay.");
+      throw runtime_error("\nNo employees to calculate average pay.");
     }
     return calculateTotalPayroll() / employees.size();
   }
+
+  bool isEmpty() const { return employees.empty(); }
 
   // Function to find the highest paid employee
   shared_ptr<T> findHighestPaid() const {

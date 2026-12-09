@@ -1,4 +1,5 @@
 #include "../include/CommissionEmployee.h"
+#include "../include/Employee.h"
 #include <iostream>
 
 CommissionEmployee::CommissionEmployee(const std::string &name, double pay,

@@ -1,8 +1,8 @@
 #include "../include/CommissionEmployee.h"
 #include "../include/HourlyEmployee.h"
+#include "../include/InputChecker.h"
 #include "../include/PayrollManager.h"
 #include "../include/SalariedEmployee.h"
-
 
 #include <iostream>
 #include <memory>
@@ -29,7 +29,7 @@ int main() {
 
   do {
     mainMenu();
-    cin >> choice;
+    choice = InputChecker::validChoice(1, 6);
 
     switch (choice) {
 
@@ -47,22 +47,26 @@ int main() {
       cout << "1. Salaried\n";
       cout << "2. Hourly\n";
       cout << "3. Commission\n";
+      cout << "0. Back to Main Menu\n";
       cout << "Choice: ";
-      cin >> employeeType;
+      employeeType = InputChecker::validChoice(0, 3);
 
       switch (employeeType) {
-
+      case 0:
+        cout << "Returning to main menu.\n";
+        break;
       case 1:
         cout << "Enter salaried employee name: ";
-        cin.ignore(IGNORED_CHARS, '\n'); // Clear the input buffer
-        getline(cin, name);
+        // cin.ignore(IGNORED_CHARS, '\n'); // Clear the input buffer
+        name = InputChecker::validString();
 
         cout << "Enter base salary: ";
-        cin >> salary;
+        salary = InputChecker::positiveDouble();
 
         cout << "Enter bonus: ";
-        cin >> bonus;
+        bonus = InputChecker::positiveDouble();
 
+        // Add the salaried employee to the payroll
         payrollManager.addEmployee(
             make_shared<SalariedEmployee>(name, salary, bonus));
         cout << "Salaried employee " << name << " added successfully.\n";
@@ -70,17 +74,17 @@ int main() {
 
       case 2:
         cout << "Enter hourly employee name: ";
-        cin.ignore(IGNORED_CHARS, '\n'); // Clear the input buffer
-        getline(cin, name);
+        // cin.ignore(IGNORED_CHARS, '\n'); // Clear the input buffer
+        name = InputChecker::validString();
 
         cout << "Enter base salary: ";
-        cin >> salary;
+        salary = InputChecker::positiveDouble();
 
         cout << "Enter hourly rate: ";
-        cin >> hourlyRate;
+        hourlyRate = InputChecker::positiveDouble();
 
         cout << "Enter hours worked: ";
-        cin >> hoursWorked;
+        hoursWorked = InputChecker::positiveDouble();
 
         payrollManager.addEmployee(
             make_shared<HourlyEmployee>(name, salary, hourlyRate, hoursWorked));
@@ -89,17 +93,17 @@ int main() {
 
       case 3:
         cout << "Enter commission employee name: ";
-        cin.ignore(IGNORED_CHARS, '\n'); // Clear the input buffer
-        getline(cin, name);
+        // cin.ignore(IGNORED_CHARS, '\n'); // Clear the input buffer
+        name = InputChecker::validString();
 
         cout << "Enter base salary: ";
-        cin >> salary;
+        salary = InputChecker::positiveDouble();
 
         cout << "Enter commission rate: ";
-        cin >> commissionRate;
+        commissionRate = InputChecker::positiveDouble();
 
         cout << "Enter sales: ";
-        cin >> sales;
+        sales = InputChecker::positiveDouble();
 
         payrollManager.addEmployee(make_shared<CommissionEmployee>(
             name, salary, commissionRate, sales));
@@ -109,23 +113,28 @@ int main() {
       default:
         cout << "Invalid employee type.\n";
       }
-
       break;
     }
 
     case 2:
-      payrollManager.showAll();
+      if (payrollManager.isEmpty()) {
+        cout << "No employees in payroll.\n";
+      } else {
+        payrollManager.showAll();
+      }
       break;
-
     case 3:
-      cout << "Total Payroll: $" << payrollManager.calculateTotalPayroll()
-           << endl;
+      try {
+        double total = payrollManager.calculateTotalPayroll();
+        cout << "Total Payroll: $" << total << endl;
+      } catch (const exception &e) {
+        cout << e.what() << endl;
+      }
       break;
-
     case 4:
       try {
-        cout << "Average Pay: $" << payrollManager.calculateAveragePay()
-             << endl;
+        double averagePay = payrollManager.calculateAveragePay();
+        cout << "Average Pay: $" << averagePay << endl;
       } catch (const exception &e) {
         cout << e.what() << endl;
       }
@@ -139,7 +148,7 @@ int main() {
         highestPaid->displayInfo();
         cout << "Pay: $" << highestPaid->calculatePay() << endl;
       } else {
-        cout << "No employees in payroll.\n";
+        cout << "\nNo employees in payroll.\n";
       }
 
       break;
@@ -152,7 +161,6 @@ int main() {
     default:
       cout << "Invalid menu choice.\n";
     }
-
   } while (choice != 6);
 
   return 0;
