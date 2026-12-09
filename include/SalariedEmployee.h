@@ -11,14 +11,11 @@ private:
 
 public:
   SalariedEmployee(const string &name, double pay, double bonus);
-  double calculatePay() const override { return getBaseSalary() + bonus; }
+  double calculatePay() const override;
 
-  double getBonus() const { return bonus; }
+  double getBonus() const;
 
-  void displayInfo() const override {
-    Employee::displayInfo();
-    cout << "Bonus: " << bonus << endl;
-  }
+  void displayInfo() const override;
 };
 
 #endif // SALARIEDEMPLOYEE_H
